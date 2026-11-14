@@ -2,6 +2,14 @@
 
 All notable changes to `vm-engine/file-manager` are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Security
+
+- **Trash and purge use delete tokens:** each file item carries its `FmFile` delete token (`token` in the item payload, `data-token` on tiles, rows and the details drawer), and `trash()` / `purge()` take that token. A raw file id is refused with an "Invalid delete token." notice.
+- **Selection uses delete tokens:** `selectOnly()` / `toggleSelect()` (for files) and `showDetails()` take the file's delete token (`fm.js` sends `item.token`; folders still use their path). `$selected` is `#[Locked]`, so bulk trash and purge only act on files selected through a valid token.
+- Tokens come from the new package-local `VmEngine\FileManager\Concerns\WithDeleteToken` trait: encrypted with a key derived from `APP_KEY`, bound to the session and to the model class.
+
 ## 0.1.0 - 2026-10-19
 
 First release: a standalone port of the Synapse `synmod-fm` module. It needs only Laravel 13 and Livewire 4; Synapse and synapps-auth are not required.

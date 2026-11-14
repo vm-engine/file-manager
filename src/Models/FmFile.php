@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
+use VmEngine\FileManager\Concerns\WithDeleteToken;
 
 /**
  * @property int $id
@@ -29,6 +30,8 @@ use Illuminate\Support\Facades\Storage;
  */
 class FmFile extends Model
 {
+    use WithDeleteToken;
+
     protected $table = 'fm_files';
 
     protected $fillable = [
