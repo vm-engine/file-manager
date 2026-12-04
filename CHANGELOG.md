@@ -4,6 +4,19 @@ All notable changes to `vm-engine/file-manager` are documented here. The format 
 
 ## [Unreleased]
 
+## 0.2.0 - 2026-12-04
+
+### Added
+
+- **`<x-filemanager::admin-sidebar />`:** a `flux:sidebar.group` link to the file manager for hosts with a Flux sidebar (shown when the route exists and the user passes `routes.ability`; new `menu` label in `en` and `id`). With `layout` set to your app layout, the page renders inside it; for authman: `php artisan authman:add-menu filemanager::admin-sidebar`.
+- **`filemanager:setup`:** creates the root folders, checks that the web user (`permissions.web_user`) can read, write and traverse them (owner, group, mode and ACL mask), and writes the `permissions.dir` / `permissions.file` modes into the disk's `permissions` in `config/filesystems.php`. `--check` only reports (exit 1 on failure); `--fix` chmods existing folders.
+- **`permissions` config key:** `web_user`, `dir` (`0775`), `file` (`0664`).
+
+### Fixed
+
+- The page title (`.fm-page-title`) sits outside `.fm`, so it never received the `--fm-*` tokens and stayed dark in dark mode; it is now a token root.
+- **Creating a folder no longer reports success when it could not be created:** `FileManagerService::createFolder()` returns a bool, and the page and the picker show "Could not create the folder…" (new `folder_failed` label).
+
 ### Security
 
 - **Trash and purge use delete tokens:** each file item carries its `FmFile` delete token (`token` in the item payload, `data-token` on tiles, rows and the details drawer), and `trash()` / `purge()` take that token. A raw file id is refused with an "Invalid delete token." notice.

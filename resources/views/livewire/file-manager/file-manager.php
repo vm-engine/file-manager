@@ -711,7 +711,11 @@ new class extends Component
             return;
         }
 
-        app(FileManagerService::class)->createFolder($this->currentFolder, $parent, $this->newFolderName);
+        if (! app(FileManagerService::class)->createFolder($this->currentFolder, $parent, $this->newFolderName)) {
+            $this->dispatch('fm-notify', variant: 'danger', title: __('filemanager::labels.error'), message: __('filemanager::labels.folder_failed'));
+
+            return;
+        }
 
         $this->expanded = array_values(array_unique([...$this->expanded, ...FmPath::ancestors($parent)]));
         $this->newFolderName = '';

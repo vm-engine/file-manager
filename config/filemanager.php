@@ -17,6 +17,25 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Folder permissions (local disks)
+    |--------------------------------------------------------------------------
+    |
+    | Read by `php artisan filemanager:setup`: 'web_user' is the OS account PHP
+    | runs as (the command checks that it can use every root folder), 'dir' and
+    | 'file' are the modes written into the disk's `permissions` in
+    | config/filesystems.php. The private modes are derived (dir & 0770,
+    | file & 0660).
+    |
+    */
+
+    'permissions' => [
+        'web_user' => env('FILEMANAGER_WEB_USER', 'www-data'),
+        'dir' => 0775,
+        'file' => 0664,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Root folders
     |--------------------------------------------------------------------------
     |

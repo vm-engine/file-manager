@@ -89,6 +89,16 @@ The service provider is auto-discovered. By default, the file manager is at **`/
 
 > Everything is denied until you grant it. With the default `gate` driver and no `fm.*` gates defined, users can open nothing. That's deliberate; define the gates below.
 
+### Folder permissions
+
+```bash
+php artisan filemanager:setup           # create the root folders, check access, patch config/filesystems.php
+php artisan filemanager:setup --check   # report only; exit 1 if the web user cannot use a folder (for deploys)
+php artisan filemanager:setup --fix     # also chmod existing folders to permissions.dir
+```
+
+The command creates every folder in `folders`, then checks what `permissions.web_user` can do in it: owner, group, mode and the ACL mask (via `getfacl`). A folder that lists the web user's group as `rwx` but has an `r-x` mask is reported as a failure. It also writes `'permissions' => ['dir' => ..., 'file' => ...]` into the file manager disk in `config/filesystems.php`, so folders made through `Storage` are group-writable. Non-local disks are skipped.
+
 ---
 
 ## Configuration
@@ -98,6 +108,7 @@ The service provider is auto-discovered. By default, the file manager is at **`/
 | Key | Default | Meaning |
 |---|---|---|
 | `disk` | `env('FILEMANAGER_DISK', 'public')` | Filesystem disk every folder lives on |
+| `permissions.web_user` / `permissions.dir` / `permissions.file` | `env('FILEMANAGER_WEB_USER', 'www-data')` / `0775` / `0664` | The OS account PHP runs as, and the folder and file modes `filemanager:setup` validates and writes into `config/filesystems.php` (see [Folder permissions](#folder-permissions)) |
 | `folders` | one `Public Files` folder at `fm/public` | Root folders shown in the file manager. Each has `name`, `path` (relative to the disk) and `permissions` (role → actions, read only by the `spatie` driver) |
 | `image.thumbnail_width` / `image.thumbnail_height` | `200` / `200` | Bounding box for generated thumbnails |
 | `upload.max_size_kb` | `10240` | Max upload size in KB |
@@ -214,6 +225,7 @@ By default, `GET /file-manager` (route `filemanager.index`) renders the browser 
 
 - **Middleware:** `routes.middleware` (`web`, `auth`) plus `can:fm.manage`. Set `routes.ability` to `null` to drop the gate check, or to another ability name.
 - **Your own layout:** set `'layout' => 'layouts.app'` (any Blade layout that echoes `{{ $slot }}`; `$title` holds the page title). The bundled `filemanager::layouts.app` is a minimal standalone page.
+- **Sidebar link:** hosts with a Flux sidebar can render `<x-filemanager::admin-sidebar />` (a `flux:sidebar.group`, shown only to users who pass `routes.ability`).
 - **No route at all:** set `'routes.enabled' => false` and embed the component in your own page:
 
 ```blade

@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace VmEngine\FileManager;
 
 use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Livewire\Livewire;
 use VmEngine\FileManager\Authorizers\GateAuthorizer;
 use VmEngine\FileManager\Authorizers\SpatieAuthorizer;
 use VmEngine\FileManager\Console\Commands\PurgeTrash;
+use VmEngine\FileManager\Console\Commands\SetupCommand;
 use VmEngine\FileManager\Contracts\FmAuthorizer;
 
 class FileManagerServiceProvider extends ServiceProvider
@@ -33,6 +35,7 @@ class FileManagerServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->loadViewsFrom(__DIR__.'/../resources/views', 'filemanager');
+        Blade::anonymousComponentPath(__DIR__.'/../resources/views/components', 'filemanager');
         $this->loadTranslationsFrom(__DIR__.'/../lang', 'filemanager');
         $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
 
@@ -41,7 +44,7 @@ class FileManagerServiceProvider extends ServiceProvider
         $this->registerRoutes();
 
         if ($this->app->runningInConsole()) {
-            $this->commands([PurgeTrash::class]);
+            $this->commands([PurgeTrash::class, SetupCommand::class]);
 
             $this->publishes([__DIR__.'/../config/filemanager.php' => config_path('filemanager.php')], 'filemanager-config');
             $this->publishes([__DIR__.'/../resources/views' => resource_path('views/vendor/filemanager')], 'filemanager-views');

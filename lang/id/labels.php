@@ -52,6 +52,7 @@ return [
     'purge_success' => 'File dihapus secara permanen.',
     'rename_success' => 'File berhasil diganti nama.',
     'folder_created' => 'Folder berhasil dibuat.',
+    'folder_failed' => 'Folder tidak dapat dibuat. Pastikan server dapat menulis ke folder penyimpanan.',
 
     // Tampilan
     'grid_view' => 'Tampilan Grid',
@@ -60,6 +61,7 @@ return [
     'exit_trash' => 'Keluar dari Sampah',
 
     // Kolom Tabel
+    'menu' => 'File manager',
     'name' => 'Nama',
     'type' => 'Tipe',
     'size' => 'Ukuran',

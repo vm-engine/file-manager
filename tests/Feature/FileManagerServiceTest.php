@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use VmEngine\FileManager\Models\FmFile;
@@ -322,4 +323,14 @@ it('returns null when none of the files to compress exist on disk', function () 
 
     expect($this->service->compress([$ghost->id], [], 'fm/public', '', null))->toBeNull()
         ->and(FmFile::where('extension', 'zip')->exists())->toBeFalse();
+});
+
+it('reports whether the folder was created', function () {
+    expect($this->service->createFolder('fm/public', '', 'made'))->toBeTrue();
+
+    $disk = Mockery::mock(Filesystem::class);
+    $disk->shouldReceive('makeDirectory')->once()->andReturnFalse();
+    Storage::shouldReceive('disk')->with('public')->andReturn($disk);
+
+    expect($this->service->createFolder('fm/public', '', 'blocked'))->toBeFalse();
 });

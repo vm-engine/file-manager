@@ -486,14 +486,16 @@ class FileManagerService
     /**
      * Create a new folder in storage.
      */
-    public function createFolder(string $parentFolderPath, string $subPath, string $name): void
+    public function createFolder(string $parentFolderPath, string $subPath, string $name): bool
     {
         $name = $this->sanitizeFilename($name);
         $fullPath = $subPath !== ''
             ? $parentFolderPath.'/'.$subPath.'/'.$name
             : $parentFolderPath.'/'.$name;
 
-        Storage::disk(FmConfig::getDisk())->makeDirectory($fullPath);
+        if (! Storage::disk(FmConfig::getDisk())->makeDirectory($fullPath)) {
+            return false;
+        }
 
         $this->log(
             Auth::id(),
@@ -501,6 +503,8 @@ class FileManagerService
             'Created folder '.$fullPath,
             'folder'
         );
+
+        return true;
     }
 
     /**

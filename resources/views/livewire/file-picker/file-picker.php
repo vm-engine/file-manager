@@ -248,7 +248,11 @@ new class extends Component
 
         $this->validate(['newFolderName' => 'required|string|max:100|alpha_dash']);
 
-        app(FileManagerService::class)->createFolder($this->currentFolder, $this->subPath, $this->newFolderName);
+        if (! app(FileManagerService::class)->createFolder($this->currentFolder, $this->subPath, $this->newFolderName)) {
+            $this->dispatch('fm-notify', variant: 'danger', title: __('filemanager::labels.error'), message: __('filemanager::labels.folder_failed'));
+
+            return;
+        }
 
         $this->newFolderName = '';
         unset($this->fileList, $this->items, $this->folderTree);

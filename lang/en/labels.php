@@ -52,6 +52,7 @@ return [
     'purge_success' => 'File(s) permanently deleted.',
     'rename_success' => 'File renamed successfully.',
     'folder_created' => 'Folder created successfully.',
+    'folder_failed' => 'Could not create the folder. Check that the server can write to the storage folder.',
 
     // Views
     'grid_view' => 'Grid View',
@@ -60,6 +61,7 @@ return [
     'exit_trash' => 'Exit Trash',
 
     // Table Columns
+    'menu' => 'File manager',
     'name' => 'Name',
     'type' => 'Type',
     'size' => 'Size',

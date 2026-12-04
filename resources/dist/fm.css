@@ -29,6 +29,7 @@
 .fm-modal-root,
 .fm-toasts,
 .fm-picker-field,
+.fm-page-title,
 .fm-layout {
     --fm-accent: var(--color-brand-500, #465fff);
     --fm-accent-strong: var(--color-brand-600, #3641f5);
@@ -59,6 +60,7 @@
 .dark .fm-modal-root,
 .dark .fm-toasts,
 .dark .fm-picker-field,
+.dark .fm-page-title,
 .dark .fm-layout {
     --fm-accent: var(--color-brand-400, #7592ff);
     --fm-accent-strong: var(--color-brand-500, #465fff);
